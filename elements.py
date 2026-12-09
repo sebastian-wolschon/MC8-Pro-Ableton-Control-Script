@@ -88,6 +88,9 @@ class MC8ProButtonElement(ButtonElement):
         self._last_led_value = None
         self._last_name = None
         self._last_color = None
+        self._last_led_color = None
+        self._last_toggle_name = None
+        self._last_long_name = None
 
         self.preset_id = None
         element_name = self.name.lower() if self.name else ""
@@ -118,6 +121,30 @@ class MC8ProButtonElement(ButtonElement):
         self._last_color = color_value
         if self._sysex_messenger is not None:
             self._sysex_messenger.send_background_sysex(self.preset_id, color_value)
+
+    def set_long_name(self, name_str):
+        """Second display line; nothing in this script wrote it before."""
+        if name_str == self._last_long_name:
+            return
+        self._last_long_name = name_str
+        if self._sysex_messenger is not None:
+            self._sysex_messenger.send_long_name_sysex(self.preset_id, name_str)
+
+    def set_toggle_name(self, name_str):
+        """Position 2 text: what the pedal shows while Live holds the switch lit."""
+        if name_str == self._last_toggle_name:
+            return
+        self._last_toggle_name = name_str
+        if self._sysex_messenger is not None:
+            self._sysex_messenger.send_toggle_name_sysex(self.preset_id, name_str)
+
+    def set_led_color(self, color_value):
+        """Strip colour: dim in position 1, solid in position 2. Not in the bank for A-D/H."""
+        if color_value == self._last_led_color:
+            return
+        self._last_led_color = color_value
+        if self._sysex_messenger is not None:
+            self._sysex_messenger.send_led_sysex(self.preset_id, color_value)
 
     def _do_send_value(self, *a, **k):
 

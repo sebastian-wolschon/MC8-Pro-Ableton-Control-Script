@@ -5,6 +5,7 @@ from ableton.v3.control_surface.mode import ModesComponent
 
 from .components.session import SessionComponent
 from .components.session_navigation import SessionNavigationComponent
+from .components.arrangement_transport import ArrangementTransportComponent
 
 from .mappings import create_mappings
 
@@ -25,6 +26,7 @@ class MC8ProControlSurfaceSpec(ControlSurfaceSpecification):
         "Session_Navigation": SessionNavigationComponent,
         "Matrix_Modes": ModesComponent,
         "Transport": TransportComponent,
+        "Arrangement_Transport": ArrangementTransportComponent,
     # + only what else you actually map
     }
 

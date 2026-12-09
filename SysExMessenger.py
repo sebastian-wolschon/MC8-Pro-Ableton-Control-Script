@@ -96,6 +96,13 @@ class SysExMessenger:
 
         self._send_packet("send_short_name", button_index, ascii_payload)
 
+    def send_toggle_name_sysex(self, button_index, name_str):
+        """Pads string to 32 ASCII bytes and sends as the toggle (position 2) name."""
+        padded_name = name_str[:32].ljust(32, " ")
+        ascii_payload = [ord(char) & 0x7F for char in padded_name]
+
+        self._send_packet("send_toggle_name", button_index, ascii_payload)
+
     def send_bank_sysex(self, button_index, name_str):
         """Pads string to 32 ASCII bytes and sends as short name SysEx packet."""
         # Force string to exactly 32 space-padded ASCII characters
@@ -104,10 +111,17 @@ class SysExMessenger:
 
         self._send_packet("send_bank_name", button_index, ascii_payload)
 
+    def send_long_name_sysex(self, button_index, name_str):
+        """Pads string to 32 ASCII bytes and sends as the long (second line) name."""
+        padded_name = name_str[:32].ljust(32, " ")
+        ascii_payload = [ord(char) & 0x7F for char in padded_name]
+
+        self._send_packet("send_long_name", button_index, ascii_payload)
+
     def send_led_sysex(self, button_index, color):
         """Constructs and sends preset LED/Color configurations."""
 
-        full_color, dim_color = ABLETON_TO_MC8_SYSEX[color]
+        full_color, dim_color, _ = ABLETON_TO_MC8_SYSEX[color]
 
         payload = [
             0x01,  # Preset Toggle: 7F = ON, 00 = OFF, Other = IGNORE

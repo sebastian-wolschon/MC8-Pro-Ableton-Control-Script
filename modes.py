@@ -3,7 +3,7 @@ from ableton.v3.control_surface import Layer
 
 def create_matrix_modes(control_surface, session, session_navigation, slot_focus):
 
-    MANAGED_COMPONENTS = ("Session", "Session_Navigation", "Transport", "Recording", "Slot_Focus")  # whatever you actually built/care about
+    MANAGED_COMPONENTS = ("Session", "Session_Navigation", "Transport", "Recording", "Slot_Focus", "Arrangement_Transport")  # whatever you actually built/care about
 
     modes = ModesComponent(name="Matrix_Modes")
     
